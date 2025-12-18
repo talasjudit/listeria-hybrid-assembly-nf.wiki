@@ -28,7 +28,6 @@ nextflow run main.nf --input samples.csv -profile local
 Parameter | Description
 -- | --
 --input | Path to samplesheet CSV
--- | -- | --
 
 ### Optional (has defaults)
 
@@ -41,7 +40,6 @@ Parameter | Description
 --min_nanopore_coverage | 20 | Minimum Nanopore depth (X)
 --min_read_length | 1000 | Minimum Nanopore read length
 --filtlong_keep_percent | 95 | Percent of best reads to keep
--- | -- | --
 
 ## Config Files
 
