@@ -13,7 +13,7 @@ cd listeria-hybrid-assembly-nf
 
 ## Step 2: Download Containers
 
-The pipeline uses Singularity containers for all tools. These must be downloaded before running (this design was implemented due to the NBI HPC not having internet access on all nodes.
+The pipeline uses Singularity containers for all tools. These must be downloaded before running (this design was implemented due to the NBI HPC not having internet access on all nodes).
 
 ### On QIB/NBI HPC
 
