@@ -1,5 +1,3 @@
-# Installation
-
 ## Prerequisites
 
 - **Nextflow** ≥ 23.04.0
