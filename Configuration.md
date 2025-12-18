@@ -1,3 +1,21 @@
+## Samplesheet 
+
+The pipeline requires a CSV samplesheet with your sample information.
+
+```csv
+sample,nanopore,illumina_1,illumina_2
+Sample001,/path/to/sample1.fastq.gz,/path/to/sample1_R1.fastq.gz,/path/to/sample1_R2.fastq.gz
+Sample002,/path/to/sample2.fastq.gz,/path/to/sample2_R1.fastq.gz,/path/to/sample2_R2.fastq.gz
+```
+
+Column | Required | Description
+-- | -- | --
+sample | Y | Unique sample identifier (no spaces)
+nanopore | Y | Absolute path to Nanopore FASTQ (.fastq.gz)
+illumina_1 | Y | Absolute path to Illumina R1 FASTQ (.fastq.gz)
+illumina_2 | Y | Absolute path to Illumina R2 FASTQ (.fastq.gz)
+
+
 ## Profiles
 
 Profiles configure where and how the pipeline runs.
