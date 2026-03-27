@@ -53,19 +53,19 @@ Intermediate FASTAs (Flye draft, Unicycler output, Polypolish output) are **not 
 
 ## Per-tool output descriptions
 
-### FastP — Illumina QC
+### FastP - Illumina QC
 
 **Path:** `results/qc/fastp/`
 
 One JSON and one HTML report per sample. The HTML report shows read quality, adapter content, and filtering statistics. Both formats are collected by MultiQC.
 
-### Porechop ABI — Nanopore adapter trimming
+### Porechop ABI - Nanopore adapter trimming
 
 **Path:** `results/qc/porechop/`
 
 One log file per sample. Shows reads processed and adapters detected and removed. Collected by MultiQC.
 
-### Filtlong — Nanopore quality filtering
+### Filtlong - Nanopore quality filtering
 
 **Path:** `results/qc/filtlong/`
 
