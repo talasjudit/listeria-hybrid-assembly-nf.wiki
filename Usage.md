@@ -17,13 +17,7 @@ Sample002,/data/nanopore/sample2.fastq.gz,/data/illumina/sample2_R1.fastq.gz,/da
 | `illumina_1` | Illumina R1 reads (gzipped FASTQ) |
 | `illumina_2` | Illumina R2 reads (gzipped FASTQ) |
 
-All four columns are required. The header row is required. Verify files exist before running:
-
-```bash
-for file in $(tail -n +2 samplesheet.csv | cut -d',' -f2-4 | tr ',' '\n'); do
-    [ ! -f "$file" ] && echo "Missing: $file"
-done
-```
+All four columns are required. The header row is required. 
 
 ## Running the pipeline
 
