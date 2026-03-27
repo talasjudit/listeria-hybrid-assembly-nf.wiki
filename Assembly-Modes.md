@@ -2,24 +2,6 @@
 
 Select the assembly strategy with `--assembly_mode`. All modes share the same upstream QC steps and downstream QC steps - the mode controls only the assembly and polishing.
 
-## Choosing a mode
-
-| Factor | `unicycler` | `flye_unicycler` | `flye_polypolish` |
-|--------|-------------|------------------|-------------------|
-| Genome complexity | Standard | Complex repeats | Complex repeats; Unicycler cannot circularise |
-| Nanopore quality | Q10+ | Q15+ preferred | Q15+ |
-| Nanopore coverage | ≥ 20x | ≥ 50x | ≥ 50x |
-| Compute time | 2–8 h | 6–14 h | 6–14 h |
-| Reference needed | No | No | No (optional, enables dnadiff QC) |
-
-**Start with `unicycler`.** If samples fail to circularise (check `results/qc/unicycler/circularity/`), re-run with `--assembly_mode flye_polypolish`.
-
-## Why three modes exist
-
-Four samples (BL86-009, BL86-012, BL87-019, BL87-023) failed Unicycler circularisation due to high-copy-number repeats preventing the SPAdes graph from bridging. Flye, which uses a repeat graph, circularised all four cleanly. This motivated the three-mode design. `flye_unicycler` (Flye scaffold → Unicycler polish) gave little improvement over Flye alone for these cases; `flye_polypolish` gave the cleanest results.
-
----
-
 ## `unicycler` (default)
 
 Unicycler builds a short-read assembly graph from Illumina reads, uses Nanopore reads to bridge contigs and resolve repeats, then polishes with Illumina reads.
