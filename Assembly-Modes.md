@@ -1,6 +1,6 @@
 # Assembly Modes
 
-Select the assembly strategy with `--assembly_mode`. All modes share the same upstream QC steps and downstream QC steps — the mode controls only the assembly and polishing.
+Select the assembly strategy with `--assembly_mode`. All modes share the same upstream QC steps and downstream QC steps - the mode controls only the assembly and polishing.
 
 ## Choosing a mode
 
