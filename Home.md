@@ -8,11 +8,6 @@ Nextflow DSL2 pipeline for hybrid assembly of bacterial genomes (primarily Liste
 
 All modes run through the same QC and post-assembly steps. The assembly strategy is selected with `--assembly_mode`.
 
-```
-Illumina reads ──► FastP (trim + QC) ──────────────────────────────────────────────────────────────────────┐
-                                                                                                             ├──► Coverage check ──► Assembly ──► Circularity check ──► dnaapler ──► CheckM2 / QUAST ──► MultiQC
-Nanopore reads ──► Porechop ABI (adapter removal) ──► Filtlong (length + quality filter) ──────────────────┘
-```
 
 | Step | Tool(s) | Notes |
 |------|---------|-------|
