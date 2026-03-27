@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/talasjudit/listeria-hybrid-assembly-nf/actions/workflows/ci.yml/badge.svg)](https://github.com/talasjudit/listeria-hybrid-assembly-nf/actions/workflows/ci.yml)
 
-Nextflow DSL2 pipeline for hybrid assembly of bacterial genomes (primarily Listeria) using Illumina paired-end reads and Oxford Nanopore long reads. Runs on QIB/NBI HPC (SLURM) or locally via Singularity/Apptainer.
+Nextflow DSL2 pipeline for hybrid assembly of bacterial genomes (primarily Listeria) using Illumina paired-end reads and Oxford Nanopore long reads. Runs on HPC (SLURM) or locally via Singularity/Apptainer.
 
 ## Pipeline steps
 
