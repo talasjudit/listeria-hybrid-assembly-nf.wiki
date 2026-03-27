@@ -13,8 +13,6 @@ nextflow run main.nf \
     -profile singularity,slurm
 ```
 
-**Typical results for Listeria:** 1–5 contigs; chromosome often circularised; N50 up to complete chromosome.
-
 ---
 
 ## `flye_unicycler`
@@ -30,7 +28,6 @@ nextflow run main.nf \
     -profile singularity,slurm
 ```
 
-**Typical results for Listeria:** 1–10 contigs; circularised chromosome; N50 up to complete chromosome.
 
 ---
 
@@ -50,7 +47,6 @@ nextflow run main.nf \
 
 `--reference` is optional. Without it, dnadiff and polishing summary are skipped.
 
-**Typical results for Listeria:** Single circularised chromosome + plasmid(s) if present; N50 up to complete chromosome.
 
 ---
 
