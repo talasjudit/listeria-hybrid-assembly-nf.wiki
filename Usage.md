@@ -1,59 +1,8 @@
-# Usage Guide
+# Usage
 
-## Prerequisites
+## Samplesheet
 
-### Required software
-
-- **Nextflow** ≥ 23.04.0
-- **Singularity or Apptainer** (any recent version)
-- **Git**
-
-### System requirements
-
-**Minimum (testing):** 8 CPU cores, 16 GB RAM, 50 GB disk
-**Recommended (production):** 16+ CPU cores, 64+ GB RAM, 500 GB disk
-**HPC:** SLURM job scheduler, shared filesystem
-
-## Installation
-
-### 1. Install Nextflow
-
-```bash
-curl -s https://get.nextflow.io | bash
-chmod +x nextflow
-sudo mv nextflow /usr/local/bin/
-nextflow -version
-```
-
-### 2. Clone the repository
-
-```bash
-git clone https://github.com/talasjudit/listeria-hybrid-assembly-nf.git
-cd listeria-hybrid-assembly-nf
-```
-
-### 3. Download containers
-
-Run this once. It downloads ~5–10 GB of Singularity images and caches them for all future runs.
-
-**On QIB HPC (from a login node with internet access):**
-
-```bash
-nextflow run main.nf -entry INSTALL -profile singularity \
-    --singularity_cachedir /path/to/shared/containers
-```
-
-**On a local system:**
-
-```bash
-nextflow run main.nf -entry INSTALL -profile singularity
-```
-
-See [Containers](Containers) for the full container list and shared cache guidance.
-
-## Samplesheet format
-
-Create a CSV file with one row per sample:
+Create a CSV file with one row per sample. All file paths must be absolute.
 
 ```csv
 sample,nanopore,illumina_1,illumina_2
@@ -61,17 +10,16 @@ Sample001,/data/nanopore/sample1.fastq.gz,/data/illumina/sample1_R1.fastq.gz,/da
 Sample002,/data/nanopore/sample2.fastq.gz,/data/illumina/sample2_R1.fastq.gz,/data/illumina/sample2_R2.fastq.gz
 ```
 
-Rules:
-- Header row is required
-- All four columns are required: `sample`, `nanopore`, `illumina_1`, `illumina_2`
-- Use absolute paths
-- Sample names must be unique; no spaces
-- All files must exist before the pipeline starts
+| Column | Description |
+|--------|-------------|
+| `sample` | Unique sample name, no spaces |
+| `nanopore` | Nanopore reads (single gzipped FASTQ) |
+| `illumina_1` | Illumina R1 reads (gzipped FASTQ) |
+| `illumina_2` | Illumina R2 reads (gzipped FASTQ) |
 
-Verify your samplesheet before running:
+All four columns are required. The header row is required. Verify files exist before running:
 
 ```bash
-# Check all files exist
 for file in $(tail -n +2 samplesheet.csv | cut -d',' -f2-4 | tr ',' '\n'); do
     [ ! -f "$file" ] && echo "Missing: $file"
 done
@@ -88,7 +36,7 @@ nextflow run main.nf \
     -profile singularity,slurm
 ```
 
-### On a local workstation
+### Locally
 
 ```bash
 nextflow run main.nf \
@@ -111,9 +59,11 @@ nextflow run main.nf \
     -profile singularity,slurm
 ```
 
-See [Assembly Modes](Assembly-Modes) and [Parameters](Parameters) for all options.
+See [Assembly Modes](Assembly-Modes) for guidance on which mode to use.
 
 ## Background execution
+
+Long runs should be detached from your terminal.
 
 **nohup:**
 
@@ -125,56 +75,33 @@ nohup nextflow run main.nf \
     > pipeline.log 2>&1 &
 ```
 
-**screen:**
+**screen or tmux:**
 
 ```bash
 screen -S assembly
 nextflow run main.nf --input samplesheet.csv --outdir results -profile singularity,slurm
-# Detach: Ctrl+A, D
-# Reattach: screen -r assembly
-```
-
-**tmux:**
-
-```bash
-tmux new -s assembly
-nextflow run main.nf --input samplesheet.csv --outdir results -profile singularity,slurm
-# Detach: Ctrl+B, D
-# Reattach: tmux attach -t assembly
+# Detach: Ctrl+A, D  |  Reattach: screen -r assembly
 ```
 
 ## Monitoring
 
-**Check running SLURM jobs:**
-
 ```bash
+# Check running SLURM jobs
 squeue -u $USER
-```
 
-**Follow the Nextflow log in real time:**
-
-```bash
+# Follow Nextflow output in real time
 tail -f .nextflow.log
-```
 
-**List all pipeline runs and their status:**
-
-```bash
+# List all pipeline runs and status
 nextflow log
-```
 
-**Find work directories for a specific run:**
-
-```bash
+# Find work directories for a specific run (useful after failures)
 nextflow log <run-name> -f name,status,workdir
 ```
 
-Execution reports are written to `results/pipeline_info/`:
-- `execution_timeline.html` — per-process timeline
-- `execution_report.html` — resource usage summary
-- `execution_trace.txt` — detailed trace log
+Execution reports are written to `results/pipeline_info/` on completion.
 
-## Resume
+## Resuming a run
 
 Add `-resume` to restart from cached results after a failure or parameter change:
 
@@ -186,22 +113,6 @@ nextflow run main.nf \
     -resume
 ```
 
-**When to use `-resume`:**
-- A process timed out or was preempted
-- You increased resource limits and want to retry
-- You fixed a configuration error
+Re-running with a different `--assembly_mode` and `-resume` is safe — QC and coverage check steps are cached and only the assembly and downstream steps re-execute.
 
-**When NOT to use `-resume`:**
-- Input data has changed
-- You want a fully fresh run
-- You changed pipeline logic
-
-Re-running with a different `--assembly_mode` and `-resume` is safe: preprocessing steps (QC, coverage check) are cached from the first run. Only assembly and downstream steps re-execute.
-
-## Best practices
-
-1. Test with a single sample before submitting a full batch.
-2. Use absolute paths in the samplesheet — relative paths can break inside SLURM jobs.
-3. Keep the `work/` directory until the run completes successfully; `-resume` depends on it.
-4. Use a shared `--singularity_cachedir` to avoid re-downloading containers for each user.
-5. Check `results/pipeline_info/execution_trace.txt` after completion to confirm all processes succeeded.
+Do not use `-resume` if input data has changed or you want a fully fresh run.
