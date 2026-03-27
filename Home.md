@@ -31,8 +31,8 @@ All modes run through the same QC and post-assembly steps. The assembly strategy
 
 ## Navigation
 
-- [Installation](Installation) — prerequisites, cloning, downloading containers
-- [Usage](Usage) — samplesheet format, running the pipeline, monitoring
-- [Assembly Modes](Assembly-Modes) — when to use each mode and what to expect
-- [Output](Output) — output directory structure and file descriptions
-- [Parameters](Parameters) — full parameter reference
+- [Installation](https://github.com/talasjudit/listeria-hybrid-assembly-nf/wiki) - prerequisites, cloning, downloading containers
+- [Usage](https://github.com/talasjudit/listeria-hybrid-assembly-nf/wiki/Usage) - samplesheet format, running the pipeline, monitoring
+- [Assembly Modes](https://github.com/talasjudit/listeria-hybrid-assembly-nf/wiki/Assembly-Modes) - when to use each mode and what to expect
+- [Output](https://github.com/talasjudit/listeria-hybrid-assembly-nf/wiki/Output) - output directory structure and file descriptions
+- [Parameters](https://github.com/talasjudit/listeria-hybrid-assembly-nf/wiki/Parameters) - full parameter reference
