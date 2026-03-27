@@ -30,6 +30,15 @@ nextflow run main.nf \
     -profile singularity,qib
 ```
 
+### On generic HPC (SLURM)
+
+```bash
+nextflow run main.nf \
+    --input samplesheet.csv \
+    --outdir results \
+    -profile singularity,slurm
+```
+
 ### Locally
 
 ```bash
