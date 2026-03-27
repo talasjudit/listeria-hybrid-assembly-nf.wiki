@@ -64,46 +64,6 @@ nextflow run main.nf \
 
 See [Assembly Modes](Assembly-Modes) for guidance on which mode to use.
 
-## Background execution
-
-Long runs should be detached from your terminal.
-
-**nohup:**
-
-```bash
-nohup nextflow run main.nf \
-    --input samplesheet.csv \
-    --outdir results \
-    -profile singularity,slurm \
-    > pipeline.log 2>&1 &
-```
-
-**screen or tmux:**
-
-```bash
-screen -S assembly
-nextflow run main.nf --input samplesheet.csv --outdir results -profile singularity,slurm
-# Detach: Ctrl+A, D  |  Reattach: screen -r assembly
-```
-
-## Monitoring
-
-```bash
-# Check running SLURM jobs
-squeue -u $USER
-
-# Follow Nextflow output in real time
-tail -f .nextflow.log
-
-# List all pipeline runs and status
-nextflow log
-
-# Find work directories for a specific run (useful after failures)
-nextflow log <run-name> -f name,status,workdir
-```
-
-Execution reports are written to `results/pipeline_info/` on completion.
-
 ## Resuming a run
 
 Add `-resume` to restart from cached results after a failure or parameter change:
