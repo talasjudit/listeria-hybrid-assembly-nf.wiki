@@ -15,7 +15,7 @@ All modes run through the same QC and post-assembly steps. The assembly strategy
 | Nanopore QC | Porechop ABI → Filtlong | Adapter removal, then length/quality filtering |
 | Coverage check | SeqKit | Gate: samples below threshold are excluded from assembly |
 | Assembly | See below | Three modes available |
-| Circularity check | SeqKit | Informational only — does not gate the pipeline |
+| Circularity check | SeqKit | Informational only - does not gate the pipeline |
 | Chromosome reorientation | dnaapler | Reorients to dnaA start; applied to all modes |
 | Polishing QC | dnadiff × 2 + polishing summary | `flye_polypolish` + `--reference` only |
 | Assembly QC | CheckM2, QUAST | Completeness, contamination, statistics |
