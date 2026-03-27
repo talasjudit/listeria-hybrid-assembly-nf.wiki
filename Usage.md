@@ -27,7 +27,7 @@ All four columns are required. The header row is required.
 nextflow run main.nf \
     --input samplesheet.csv \
     --outdir results \
-    -profile singularity,slurm
+    -profile singularity,qib
 ```
 
 ### Locally
