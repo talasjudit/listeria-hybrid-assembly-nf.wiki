@@ -26,7 +26,7 @@ All modes run through the same QC and post-assembly steps. The assembly strategy
 | `--assembly_mode` | Strategy |
 |-------------------|----------|
 | `unicycler` (default) | Unicycler hybrid assembly (Illumina + Nanopore) |
-| `flye_unicycler` | Flye long-read draft → Unicycler scaffold + polish |
+| `flye_unicycler` | Flye long-read draft → Unicycler (Unicycler with --existing_long_read_assembly) |
 | `flye_polypolish` | Flye long-read draft → Polypolish Illumina correction |
 
 ## Navigation
