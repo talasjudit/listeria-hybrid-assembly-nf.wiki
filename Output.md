@@ -91,7 +91,7 @@ Reports produced depend on the assembly mode:
 
 Each TSV has columns `sample`, `source`, `contig`, `length_bp`, `circular` — one row per contig. The final line is a comment (`# Status: PASSED` or `# Status: WARNING`) indicating whether any large contig (≥ 500 kb) is linear. Warnings are also printed to the Nextflow log at runtime.
 
-The circularity check is informational only — it does not gate the pipeline.
+The circularity check is informational only - it does not gate the pipeline.
 
 ### Flye — long-read assembly info and log
 
